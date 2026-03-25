@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Discord Webhook Sender</title>
+</head>
+<body>
+  <h2>Send Message to Discord</h2>
+
+  <input type="text" id="message" placeholder="Type your message here" size="40">
+  <button onclick="sendMessage()">Send</button>
+
+  <p id="status"></p>
+
+  <script>
+    function sendMessage() {
+      const message = document.getElementById("message").value;
+      const webhookURL = "https://discord.com/api/webhooks/1486400966726254622/sv24NCoPsGcJx_YJIMUtiDFzHvbebbNFarqntedYxX8xLgrTvHOnP7m9NOjeQVrX2Gqp";
+
+      if (!message) {
+        document.getElementById("status").innerText = "Please enter a message.";
+        return;
+      }
+
+      fetch(webhookURL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          content: message
+        })
+      })
+      .then(response => {
+        if (response.ok) {
+          document.getElementById("status").innerText = "Message sent!";
+          document.getElementById("message").value = "";
+        } else {
+          document.getElementById("status").innerText = "Failed to send.";
+        }
+      })
+      .catch(error => {
+        document.getElementById("status").innerText = "Error: " + error;
+      });
+    }
+  </script>
+</body>
+</html>
